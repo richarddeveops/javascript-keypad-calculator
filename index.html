@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B192C">
+    <title>Richard Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <main class="calculator">
+        <header class="calculator-header">
+            <div>
+                <p class="eyebrow">Arithmetic instrument · 01</p>
+                <h1>Richard Calculator</h1>
+            </div>
+            <span class="status">Ready</span>
+        </header>
+        <label class="display-label" for="input">Expression</label>
+        <input id="input" type="text" readonly>
+        <div class="keypad" aria-label="Calculator keypad">
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button class="operator" onclick="press('+')">+</button>
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="operator" onclick="press('-')">-</button>
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="operator" onclick="press('*')">x</button>
+            <button class="zero" onclick="press('0')">0</button>
+            <button class="operator" onclick="press('/')">/</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+        <p class="calculator-footer">Precision input · tabular display</p>
+    </main>
+</body>
+</html>
