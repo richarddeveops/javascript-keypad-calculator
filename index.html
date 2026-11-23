@@ -34,11 +34,16 @@
             <button onclick="press('8')">8</button>
             <button onclick="press('9')">9</button>
             <button class="operator" onclick="press('*')">x</button>
+            <button class="clear" onclick="clearInput()">C</button>
+            <button class="decimal" onclick="press('.')">.</button>
+            <button class="operator" onclick="press('%')">%</button>
+            <button class="backspace" onclick="backspace()">del</button>
             <button class="zero" onclick="press('0')">0</button>
             <button class="operator" onclick="press('/')">/</button>
             <button class="equals" onclick="calculate()">=</button>
         </div>
         <p class="calculator-footer">Precision input · tabular display</p>
     </main>
+    <script src="app.js"></script>
 </body>
 </html>

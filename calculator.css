@@ -22,9 +22,10 @@ body {
     color: var(--ink);
     background-color: var(--paper);
     background-image:
+    url(./asset/background.webp)
         linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-size: cover;
 }
 
 .calculator {
@@ -118,4 +119,307 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* Physical calculator finish */
+:root {
+    --paper: #d7d9d4;
+    --surface: #282d32;
+    --ink: #e8ebea;
+    --muted: #aab2b0;
+    --line: #111719;
+    --accent: #f0a94b;
+}
+
+body {
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(19, 25, 28, .32), rgba(19, 25, 28, .32)),
+        url("./asset/background.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.calculator {
+    width: min(100%, 380px);
+    padding: 22px;
+    border: 1px solid #44494d;
+    border-top: 1px solid #555c60;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #343a3e, #252a2e);
+    box-shadow: 0 22px 35px rgba(27, 31, 32, .35), inset 0 1px 1px rgba(255, 255, 255, .12);
+}
+
+.calculator-header { margin-bottom: 20px; }
+.eyebrow { color: #c1c8c6; }
+h1 { font-size: clamp(1.25rem, 6vw, 1.55rem); }
+
+.status {
+    padding: 5px 8px;
+    border: 1px solid #4b5355;
+    border-radius: 4px;
+    color: #c1c8c6;
+}
+
+#input {
+    min-height: 76px;
+    margin-bottom: 16px;
+    border: 2px solid #171d1d;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #bdc8aa, #d1d9bf);
+    box-shadow: inset 0 3px 7px rgba(0, 0, 0, .2);
+    color: #26342b;
+}
+
+.keypad {
+    grid-template-rows: repeat(5, 58px);
+    gap: 8px;
+}
+
+.keypad button {
+    min-height: 0;
+    border: 1px solid #181d20;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #565d61, #41484c);
+    box-shadow: 0 3px 0 #181d20, inset 0 1px 0 rgba(255, 255, 255, .14);
+    color: #f0f2f1;
+}
+
+.keypad button:hover {
+    transform: translateY(-1px);
+    border-color: #181d20;
+    background: linear-gradient(180deg, #626a6e, #4b5357);
+}
+
+.keypad button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #181d20;
+}
+
+.keypad .operator {
+    background: linear-gradient(180deg, #d9e0dc, #b8c2bd);
+    box-shadow: 0 3px 0 #737e79, inset 0 1px 0 #fff;
+    color: #26302c;
+}
+
+.keypad .operator:hover {
+    background: linear-gradient(180deg, #e6ebe8, #c5cfca);
+}
+
+.keypad .clear,
+.keypad .backspace {
+    background: linear-gradient(180deg, #bf7658, #9a503b);
+    box-shadow: 0 3px 0 #683725, inset 0 1px 0 rgba(255, 255, 255, .18);
+    color: #fff;
+}
+
+.keypad .clear:hover,
+.keypad .backspace:hover {
+    background: linear-gradient(180deg, #ce8566, #a95d46);
+}
+
+.keypad button:nth-child(1) { grid-area: 4 / 1; }
+.keypad button:nth-child(2) { grid-area: 4 / 2; }
+.keypad button:nth-child(3) { grid-area: 4 / 3; }
+.keypad button:nth-child(4) { grid-area: 4 / 4; }
+.keypad button:nth-child(5) { grid-area: 3 / 1; }
+.keypad button:nth-child(6) { grid-area: 3 / 2; }
+.keypad button:nth-child(7) { grid-area: 3 / 3; }
+.keypad button:nth-child(8) { grid-area: 3 / 4; }
+.keypad button:nth-child(9) { grid-area: 2 / 1; }
+.keypad button:nth-child(10) { grid-area: 2 / 2; }
+.keypad button:nth-child(11) { grid-area: 2 / 3; }
+.keypad button:nth-child(12) { grid-area: 2 / 4; }
+.keypad button:nth-child(13) { grid-area: 1 / 1; }
+.keypad button:nth-child(14) { grid-area: 5 / 3; }
+.keypad button:nth-child(15) { grid-area: 1 / 3; }
+.keypad button:nth-child(16) { grid-area: 1 / 2; }
+.keypad .zero { grid-area: 5 / 1 / 6 / 3; }
+.keypad button:nth-child(18) { grid-area: 1 / 4; }
+.keypad button:nth-child(19) { grid-area: 5 / 4; }
+
+.keypad .equals {
+    border: 1px solid #b96821;
+    background: linear-gradient(180deg, #f3ad59, #d77a2d);
+    box-shadow: 0 3px 0 #88471c, inset 0 1px 0 rgba(255, 255, 255, .35);
+    color: #24170d;
+}
+
+.keypad .equals:hover {
+    background: linear-gradient(180deg, #ffc276, #e68a3d);
+}
+
+.calculator-footer { color: #aab2b0; }
+
+@media (max-width: 380px) {
+    .calculator { padding: 18px; }
+    .keypad { grid-template-rows: repeat(5, 54px); }
+}
+
+/* Compact scientific-calculator finish */
+body {
+    background-color: #101820;
+    background-image:
+        linear-gradient(rgba(10, 13, 17, .4), rgba(10, 13, 17, .4)),
+        url("./asset/background.webp");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.calculator {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 300px);
+    padding: 18px;
+    border: 1px solid #687074;
+    border-top-color: #838b8e;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #454c50 0%, #353b3f 24%, #2b3034 70%, #24292c 100%);
+    box-shadow:
+        0 1px 0 #899093,
+        0 4px 0 #1a1f21,
+        0 7px 0 #121719,
+        0 18px 34px rgba(0, 0, 0, .62),
+        0 30px 52px rgba(0, 0, 0, .24),
+        inset 0 1px 1px rgba(255, 255, 255, .32),
+        inset 0 -5px 9px rgba(0, 0, 0, .34);
+    transform: perspective(1200px) rotateX(1deg);
+}
+
+.calculator-header { margin-bottom: 16px; }
+.eyebrow { color: #c1c8c6; }
+h1 {
+    max-width: 132px;
+    font-size: clamp(1.25rem, 6vw, 1.55rem);
+    line-height: 1.02;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border: 1px solid #596164;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #33393c, #282e31);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35);
+}
+
+.status::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #83d6a5;
+    box-shadow: 0 0 6px rgba(131, 214, 165, .65);
+    content: "";
+}
+
+#input {
+    min-height: 60px;
+    margin-bottom: 12px;
+    border: 2px solid #131a19;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #aeb99e 0%, #d1d9bf 34%, #d8dfc7 100%);
+    box-shadow:
+        inset 0 4px 9px rgba(0, 0, 0, .42),
+        inset 0 0 0 1px rgba(255, 255, 255, .19),
+        0 1px 0 rgba(255, 255, 255, .25);
+    color: #26342b;
+}
+
+.keypad {
+    grid-template-rows: repeat(5, 46px);
+    gap: 7px;
+    padding: 7px;
+    border: 1px solid #171d1f;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #292f32, #1e2326);
+    box-shadow:
+        inset 0 2px 7px rgba(0, 0, 0, .48),
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 1px 0 rgba(255, 255, 255, .1);
+}
+
+.keypad button {
+    min-height: 0;
+    border: 1px solid #191f21;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #747c80 0%, #596165 24%, #42494d 76%, #353c40 100%);
+    box-shadow:
+        0 3px 0 #14191b,
+        0 5px 7px rgba(0, 0, 0, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .38),
+        inset 0 -2px 3px rgba(0, 0, 0, .28);
+}
+
+.keypad button:hover {
+    background: linear-gradient(180deg, #838b8f, #555d61);
+}
+
+.keypad button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #14191b, inset 0 2px 4px rgba(0, 0, 0, .32);
+}
+
+.keypad .operator {
+    background: linear-gradient(180deg, #fafbf8 0%, #e0e5e1 32%, #c4ceca 100%);
+    box-shadow:
+        0 3px 0 #737e79,
+        0 5px 7px rgba(0, 0, 0, .24),
+        inset 0 1px 0 #fff,
+        inset 0 -2px 3px rgba(0, 0, 0, .12);
+    color: #26302c;
+}
+
+.keypad .operator:hover {
+    background: linear-gradient(180deg, #fff, #d5ddd8);
+}
+
+.keypad .clear {
+    background: linear-gradient(180deg, #e1a080 0%, #c87859 34%, #a6533b 100%);
+    box-shadow:
+        0 3px 0 #703823,
+        0 5px 7px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .48),
+        inset 0 -2px 3px rgba(0, 0, 0, .2);
+}
+
+.keypad .backspace {
+    background: linear-gradient(180deg, #e6bd77 0%, #c99747 38%, #a97931 100%);
+    box-shadow:
+        0 3px 0 #72501f,
+        0 5px 7px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .48),
+        inset 0 -2px 3px rgba(0, 0, 0, .2);
+    color: #211a10;
+}
+
+.keypad .equals {
+    border: 1px solid #b96821;
+    background: linear-gradient(180deg, #ffcf89 0%, #f2a64e 34%, #dd812f 100%);
+    box-shadow:
+        0 3px 0 #88471c,
+        0 5px 8px rgba(0, 0, 0, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .62),
+        inset 0 -2px 3px rgba(0, 0, 0, .2);
+    color: #291a0d;
+}
+
+.calculator-footer {
+    margin-top: 14px;
+    color: #aeb6b6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+
+@media (max-width: 380px) {
+    .calculator {
+        padding: 16px;
+        transform: none;
+    }
+
+    .keypad { grid-template-rows: repeat(5, 44px); padding: 6px; }
 }
