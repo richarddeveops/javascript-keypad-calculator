@@ -135,7 +135,7 @@ body {
     background-color: var(--paper);
     background-image:
         linear-gradient(rgba(19, 25, 28, .32), rgba(19, 25, 28, .32)),
-        url("./asset/background.webp");
+        url("./asset/background.jpg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -260,10 +260,11 @@ h1 { font-size: clamp(1.25rem, 6vw, 1.55rem); }
 
 /* Compact scientific-calculator finish */
 body {
-    background-color: #101820;
+    background-color: #17191b;
     background-image:
-        linear-gradient(rgba(10, 13, 17, .4), rgba(10, 13, 17, .4)),
-        url("./asset/background.webp");
+        linear-gradient(rgba(17, 19, 21, .3), rgba(17, 19, 21, .3)),
+        radial-gradient(ellipse at center, transparent 34%, rgba(12, 14, 16, .34) 100%),
+        url("./asset/background.jpg");
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
