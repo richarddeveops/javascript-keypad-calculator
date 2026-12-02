@@ -8,6 +8,7 @@ function calculate(){
     eval(array.join(""))
     array[String (eval(array.join("")))]
     document.getElementById('input').value = eval(array.join(""));
+    document.getElementById('input') = '';
 }
 function clearInput(){
     array = [];
